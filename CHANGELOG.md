@@ -19,6 +19,9 @@ L'historique git reste la source de vérité pour ce qui précède.
 - `publish-apt.yml` local supprimé : `release-linux.yml` appelle désormais le reusable workflow partagé de `bzhzion/workflows`, identique à celui de hae-app/oyant-desktop/beammeup/magic-osc/noisecrypt.
 
 ### Corrigé
+- `packaging/pacman/hublot-bin/PKGBUILD` : tri de version pour pacman, le tiret est retiré et non remplacé par `_` (qui trie après la version stable au lieu d'avant pour un `beta`/`rc`). Correction faite sur `bzhzion/justmakeq`, propagée ici.
+
+### Corrigé
 
 - Site : `/fr/` redirige vers l'accueil (`site/_redirects`). Cette adresse, citée par la
   newsletter Breizhzion d'octobre 2026, servait l'accueil sans aucun style.
