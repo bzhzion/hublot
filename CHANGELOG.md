@@ -12,6 +12,12 @@ L'historique git reste la source de vérité pour ce qui précède.
 
 ## [Unreleased]
 
+### Ajouté
+- Distribution `pacman` (`pacman.breizhzion.com`, paquet `hublot-bin`) : `packaging/pacman/hublot-bin/PKGBUILD`, `scripts/preparer-pkgbuild.py`, publication via une clé dédiée à commande forcée (`AXOLOTL_PACMAN_KEY`).
+
+### Modifié
+- `publish-apt.yml` local supprimé : `release-linux.yml` appelle désormais le reusable workflow partagé de `bzhzion/workflows`, identique à celui de hae-app/oyant-desktop/beammeup/magic-osc/noisecrypt.
+
 ### Corrigé
 
 - Site : `/fr/` redirige vers l'accueil (`site/_redirects`). Cette adresse, citée par la

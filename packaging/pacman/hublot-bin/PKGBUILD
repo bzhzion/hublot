@@ -1,0 +1,34 @@
+# Maintainer: Breizhzion <contact@breizhzion.com>
+#
+# Gabarit de reference, sur le modele de bzhzion/oyant-desktop
+# (packaging/pacman/oyant-bin/PKGBUILD). La version concrete publiee sur
+# pacman.breizhzion.com est generee a la volee par scripts/preparer-pkgbuild.py, qui
+# remplace la seule ligne `_pkgver=` a chaque tag. Ce fichier-ci n'est jamais
+# construit tel quel.
+#
+# ⚠️ Les URL de `source` ne sont JAMAIS telechargees par la CI : le binaire est extrait
+# du `.deb` de la release (dpkg-deb -x), pose a la main dans le repertoire de
+# construction sous son nom exact, d'ou les `sha256sums` a `SKIP`.
+#
+# Pas d'icone ni d'entree .desktop : le propre paquet .deb de hublot n'en installe pas
+# non plus (binaire CLI nu dans usr/bin), meme si l'outil pilote un Chromium visible.
+pkgname=hublot-bin
+_pkgver=0.0.0
+pkgver=${_pkgver//-/_}
+pkgrel=1
+pkgdesc="Broker + CLI pour piloter un Chromium visible partage entre agents"
+arch=('x86_64')
+url="https://hublot.breizhzion.com"
+license=('custom')
+provides=('hublot')
+conflicts=('hublot')
+# Binaire Node SEA statique : aucune dependance runtime declaree par le .deb amont
+# (dpkg-deb --field Depends le confirme, vide).
+depends=()
+options=('!strip' '!debug')
+source=("hublot::https://github.com/bzhzion/hublot/releases/download/v${_pkgver}/hublot_${_pkgver}_amd64.deb")
+sha256sums=('SKIP')
+
+package() {
+  install -Dm755 "${srcdir}/hublot" "${pkgdir}/usr/bin/hublot"
+}

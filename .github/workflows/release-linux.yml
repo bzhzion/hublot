@@ -128,11 +128,22 @@ jobs:
   # tags, il n'y a pas de cas « push de branche » a ecarter.
   #
   # `secrets: inherit` est obligatoire : un workflow appele ne recoit AUCUN secret sans
-  # cela, et l'echec serait une cle SSH vide, que le controle prealable de l'appele
-  # nomme correctement au lieu de laisser `ssh` echouer sur une clef illisible.
+  # cela. apt/pacman appellent desormais les reusable workflows partages avec
+  # hae-app/oyant-desktop/beammeup/magic-osc/noisecrypt (bzhzion/workflows), meme logique
+  # exacte, plus duplique localement.
   apt:
     needs: build
-    uses: ./.github/workflows/publish-apt.yml
+    uses: bzhzion/workflows/.github/workflows/publish-apt.yml@main
     with:
-      version: ${{ needs.build.outputs.version }}
+      tag: v${{ needs.build.outputs.version }}
+    secrets: inherit
+
+  # Nouveau : hublot n'avait pas de paquet pacman avant. Cle restreinte scopee au nom de
+  # paquet `hublot-bin`, meme motif de commande forcee que les cinq autres.
+  pacman:
+    needs: build
+    uses: bzhzion/workflows/.github/workflows/publish-pacman.yml@main
+    with:
+      tag: v${{ needs.build.outputs.version }}
+      produit: hublot
     secrets: inherit
