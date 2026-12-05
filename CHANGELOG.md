@@ -19,6 +19,7 @@ L'historique git reste la source de vérité pour ce qui précède.
 - `publish-apt.yml` local supprimé : `release-linux.yml` appelle désormais le reusable workflow partagé de `bzhzion/workflows`, identique à celui de hae-app/oyant-desktop/beammeup/magic-osc/noisecrypt.
 
 ### Corrigé
+- Publication apt et pacman : appel de `bzhzion/workflows-public` au lieu du dépôt privé `bzhzion/workflows`. Un dépôt public ne peut pas appeler un workflow réutilisable privé : GitHub refusait tout `release-linux.yml` (« workflow was not found ») et la release ne partait pas.
 - `packaging/pacman/hublot-bin/PKGBUILD` : tri de version pour pacman, le tiret est retiré et non remplacé par `_` (qui trie après la version stable au lieu d'avant pour un `beta`/`rc`). Correction faite sur `bzhzion/justmakeq`, propagée ici.
 
 ### Corrigé

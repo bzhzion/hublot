@@ -133,7 +133,7 @@ jobs:
   # exacte, plus duplique localement.
   apt:
     needs: build
-    uses: bzhzion/workflows/.github/workflows/publish-apt.yml@main
+    uses: bzhzion/workflows-public/.github/workflows/publish-apt.yml@main
     with:
       tag: v${{ needs.build.outputs.version }}
     secrets: inherit
@@ -142,7 +142,7 @@ jobs:
   # paquet `hublot-bin`, meme motif de commande forcee que les cinq autres.
   pacman:
     needs: build
-    uses: bzhzion/workflows/.github/workflows/publish-pacman.yml@main
+    uses: bzhzion/workflows-public/.github/workflows/publish-pacman.yml@main
     with:
       tag: v${{ needs.build.outputs.version }}
       produit: hublot
