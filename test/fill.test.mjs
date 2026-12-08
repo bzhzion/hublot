@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { aLOrigine, origineAttendueValide } from '../dist/shared/validate.js';
 
-// `remplir` saisit un secret : la page doit etre EXACTEMENT a l'origine attendue.
+// `fill` saisit un secret : la page doit etre EXACTEMENT a l'origine attendue.
 
 test("origine attendue : une origine https nue seulement", () => {
   assert.equal(origineAttendueValide('https://idmsa.apple.com'), true);

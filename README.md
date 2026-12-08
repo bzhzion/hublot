@@ -108,7 +108,7 @@ historique de navigateur ou un journal de serveur. `--no-token` désactive le je
 joignant l'adresse voit alors vos onglets. Le réglage survit au redémarrage de Hublot, avec le même
 jeton ; `hublot web off` l'arrête et **efface le jeton**.
 
-### Saisir un secret depuis un autre outil (`remplir`)
+### Saisir un secret depuis un autre outil (`fill`)
 
 Un gestionnaire de secrets (Clavaire, dans notre cas) peut saisir un mot de passe dans un onglet
 sans le passer en argument de commande, où il se lirait dans la liste des processus. Il parle
@@ -116,16 +116,16 @@ directement au broker : TCP `127.0.0.1:47563`, une ligne JSON par requête, avec
 `token` du dossier de Hublot.
 
 ```json
-{"cmd":"capacites","token":"..."}
-{"cmd":"remplir","label":"moi","selector":"#password","text":"...","origin":"https://exemple.org","frame":"login","token":"..."}
+{"cmd":"capabilities","token":"..."}
+{"cmd":"fill","label":"moi","selector":"#password","text":"...","origin":"https://exemple.org","frame":"login","token":"..."}
 ```
 
-- `remplir` ne saisit que si la page, ou le cadre choisi par `frame`, est **exactement** à
+- `fill` ne saisit que si la page, ou le cadre choisi par `frame`, est **exactement** à
   l'origine `origin` (schéma, hôte et port ; ni chemin ni requête). L'origine est vérifiée au moment
   de saisir, puis revérifiée après. Le texte n'apparaît dans aucune réponse.
-- Interroger `capacites` d'abord : un ancien broker ne connaît pas `remplir`, et il ignorerait
+- Interroger `capabilities` d'abord : un ancien broker ne connaît pas `fill`, et il ignorerait
   l'origine si on la glissait dans `type`.
-- Il n'existe pas de commande `hublot remplir` : la ligne de commande obligerait à passer la
+- Il n'existe pas de commande `hublot fill` : la ligne de commande obligerait à passer la
   valeur en argument.
 
 ## Où sont les fichiers

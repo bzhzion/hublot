@@ -12,9 +12,11 @@ L'historique git reste la source de vérité pour ce qui précède.
 
 ## [Unreleased]
 
+## [0.1.14] - 2026-12-08
+
 ### Ajouté
-- **Commande de protocole `remplir`** (broker seulement, aucune commande CLI : une valeur passée en argument se lit dans la liste des processus) : saisit un texte dans un champ **seulement si la page ou le cadre visé est exactement à l'origine attendue** (`origin`, `https://hote[:port]` sans chemin), vérifiée au moment de saisir, puis revérifiée après. Le texte n'apparaît dans aucune réponse. Utilisée par Clavaire pour saisir identifiant, mot de passe et code TOTP sans que l'agent les voie.
-- **Commande de protocole `capacites`** : un client vérifie que le broker connaît `remplir` avant d'envoyer une valeur. Un ancien broker ignorerait le champ `origin` d'une autre commande et saisirait n'importe où.
+- **Commande de protocole `fill`** (broker seulement, aucune commande CLI : une valeur passée en argument se lit dans la liste des processus) : saisit un texte dans un champ **seulement si la page ou le cadre visé est exactement à l'origine attendue** (`origin`, `https://hote[:port]` sans chemin), vérifiée au moment de saisir, puis revérifiée après. Le texte n'apparaît dans aucune réponse. Utilisée par Clavaire pour saisir identifiant, mot de passe et code TOTP sans que l'agent les voie.
+- **Commande de protocole `capabilities`** : un client vérifie que le broker connaît `fill` avant d'envoyer une valeur. Un ancien broker ignorerait le champ `origin` d'une autre commande et saisirait n'importe où.
 
 ### Sécurité
 - Une commande inconnue ne renvoie plus la requête entière dans son message d'erreur, seulement son nom : la requête porte le jeton du broker, et peut porter une valeur.

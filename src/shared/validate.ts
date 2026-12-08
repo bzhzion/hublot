@@ -8,7 +8,7 @@ export function isValidLabel(label: unknown): label is string {
   return typeof label === 'string' && LABEL_PATTERN.test(label);
 }
 
-// `remplir` (commande reservee au protocole, utilisee par Clavaire) : la valeur
+// `fill` (commande reservee au protocole, utilisee par Clavaire) : la valeur
 // ne se saisit que si la page ou le cadre vise est EXACTEMENT a l'origine
 // attendue. L'origine attendue doit etre une origine https nue (ni chemin, ni
 // requete) : une sous-chaine ou un prefixe d'URL laisserait passer

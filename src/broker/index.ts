@@ -320,29 +320,29 @@ async function handle(req: BrokerRequest): Promise<BrokerResponse> {
       return { ok: true };
     }
 
-    case 'capacites':
-      return { ok: true, capacites: ['remplir'] };
+    case 'capabilities':
+      return { ok: true, capabilities: ['fill'] };
 
-    case 'remplir': {
+    case 'fill': {
       // Utilisee par Clavaire pour saisir un identifiant, un mot de passe ou
       // un code TOTP : l'origine est verifiee ici, au plus pres de la saisie,
       // et la valeur n'apparait dans aucune reponse ni aucun message.
       if (!origineAttendueValide(req.origin)) {
-        return { ok: false, error: 'remplir : origine attendue invalide (https://hote[:port], sans chemin)' };
+        return { ok: false, error: 'fill : origine attendue invalide (https://hote[:port], sans chemin)' };
       }
       if (typeof req.text !== 'string' || typeof req.selector !== 'string') {
-        return { ok: false, error: 'remplir : selector et text attendus' };
+        return { ok: false, error: 'fill : selector et text attendus' };
       }
       const entry = requireTab(req.label);
       const cible = resolveFrame(entry.page, req.frame);
       const avant = cible.url();
       if (!aLOrigine(avant, req.origin)) {
-        return { ok: false, error: `remplir : la cible est sur ${safeOrigin(avant)}, pas sur ${req.origin} ; rien n'a ete saisi` };
+        return { ok: false, error: `fill : la cible est sur ${safeOrigin(avant)}, pas sur ${req.origin} ; rien n'a ete saisi` };
       }
       await cible.locator(req.selector).fill(req.text);
       const apres = cible.url();
       if (!aLOrigine(apres, req.origin)) {
-        return { ok: false, error: `remplir : la cible a change d'origine pendant la saisie (${safeOrigin(apres)})` };
+        return { ok: false, error: `fill : la cible a change d'origine pendant la saisie (${safeOrigin(apres)})` };
       }
       return { ok: true };
     }
@@ -525,7 +525,7 @@ async function handle(req: BrokerRequest): Promise<BrokerResponse> {
 
     default:
       // Jamais la requete entiere : elle porte le jeton, et peut porter une
-      // valeur (un client qui envoie `remplir` a un broker qui ne le connait pas).
+      // valeur (un client qui envoie `fill` a un broker qui ne le connait pas).
       return { ok: false, error: `commande inconnue: ${JSON.stringify(String((req as { cmd?: unknown }).cmd).slice(0, 40))}` };
   }
 }
