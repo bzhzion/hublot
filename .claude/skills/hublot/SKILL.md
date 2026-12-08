@@ -69,6 +69,12 @@ même machine, ne se marchent jamais dessus.
 
 ## Pièges déjà rencontrés
 
+- **Un identifiant, un mot de passe ou un code TOTP ne passe jamais par `hublot type`** : la
+  valeur serait en argument de commande et dans la conversation. Passer par `clavaire remplir
+  --onglet <label> --champ "SELECTEUR=ACCES"` (ou `--totp`), qui la saisit par la commande de
+  protocole `fill` après vérification de l'origine. Ne jamais relire ensuite la valeur du champ
+  (`evaluate ... .value`) : sa longueur suffit.
+
 - **`hublot type` remplace la valeur du champ (`.fill()`), ne simule pas de vraies frappes
   clavier** : ça ne déclenche pas les handlers `keydown`/`keyup`/`input` qui écoutent spécifiquement
   une touche. Utiliser `hublot press --selector ... --key X` quand ce comportement compte.

@@ -12,6 +12,9 @@ L'historique git reste la source de vérité pour ce qui précède.
 
 ## [Unreleased]
 
+### Documentation
+- Skill : un identifiant, un mot de passe ou un code TOTP passe par `clavaire remplir` (commande de protocole `fill`), jamais par `hublot type`, qui mettrait la valeur en argument de commande.
+
 ## [0.1.14] - 2026-12-08
 
 ### Ajouté
