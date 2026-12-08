@@ -39,6 +39,12 @@ export type BrokerCommand =
   | { cmd: 'click'; label: string; selector: string; frame?: string }
   | { cmd: 'hover'; label: string; selector: string; frame?: string }
   | { cmd: 'type'; label: string; selector: string; text: string; frame?: string }
+  // Reservees au protocole (aucune commande CLI : une valeur en argument se
+  // lit dans la liste des processus). `capacites` permet a un client de
+  // verifier que le broker connait `remplir` AVANT d'envoyer une valeur : un
+  // ancien broker ignorerait le champ `origin` et saisirait n'importe ou.
+  | { cmd: 'capacites' }
+  | { cmd: 'remplir'; label: string; selector: string; text: string; origin: string; frame?: string }
   | { cmd: 'press'; label: string; selector?: string; key: string; frame?: string }
   | { cmd: 'select'; label: string; selector: string; value: string; frame?: string }
   | { cmd: 'drag'; label: string; source: string; target: string; frame?: string }
@@ -88,5 +94,6 @@ export type BrokerResponse =
       message?: string;
       ready?: boolean;
       web?: RemoteWebStatus;
+      capacites?: string[];
     }
   | { ok: false; error: string };

@@ -12,7 +12,7 @@ import { chromium, BrowserContext, Page, Frame, ConsoleMessage, Dialog, Request 
 import { BROKER_HOST, BROKER_PORT, PROFILE_DIR, TABS_FILE, TOKEN_FILE, REMOTE_CONFIG_FILE, screenshotsDir, HUBLOT_HOME } from '../shared/paths.js';
 import { BrokerRequest, BrokerResponse, ConsoleLogEntry, FindMatch, NetworkLogEntry, TabInfo } from '../shared/types.js';
 import { ensureAuthToken, isAuthorized } from './auth.js';
-import { isValidLabel } from '../shared/validate.js';
+import { aLOrigine, isValidLabel, origineAttendueValide } from '../shared/validate.js';
 import { TITLE_PREFIX_SCRIPT } from './branding.js';
 import { STEALTH_SCRIPT } from './stealth.js';
 import { generateToken, readRemoteConfig, startRemoteWeb, stopRemoteWeb, writeRemoteConfig, RemoteConfig } from './remoteWeb.js';
@@ -76,6 +76,14 @@ function persistTabs(): void {
     fs.writeFileSync(TABS_FILE, JSON.stringify(data, null, 2));
   } catch {
     // Persistance best-effort : une écriture ratée ne doit jamais faire tomber le broker.
+  }
+}
+
+function safeOrigin(url: string): string {
+  try {
+    return new URL(url).origin;
+  } catch {
+    return '(adresse illisible)';
   }
 }
 
@@ -312,6 +320,33 @@ async function handle(req: BrokerRequest): Promise<BrokerResponse> {
       return { ok: true };
     }
 
+    case 'capacites':
+      return { ok: true, capacites: ['remplir'] };
+
+    case 'remplir': {
+      // Utilisee par Clavaire pour saisir un identifiant, un mot de passe ou
+      // un code TOTP : l'origine est verifiee ici, au plus pres de la saisie,
+      // et la valeur n'apparait dans aucune reponse ni aucun message.
+      if (!origineAttendueValide(req.origin)) {
+        return { ok: false, error: 'remplir : origine attendue invalide (https://hote[:port], sans chemin)' };
+      }
+      if (typeof req.text !== 'string' || typeof req.selector !== 'string') {
+        return { ok: false, error: 'remplir : selector et text attendus' };
+      }
+      const entry = requireTab(req.label);
+      const cible = resolveFrame(entry.page, req.frame);
+      const avant = cible.url();
+      if (!aLOrigine(avant, req.origin)) {
+        return { ok: false, error: `remplir : la cible est sur ${safeOrigin(avant)}, pas sur ${req.origin} ; rien n'a ete saisi` };
+      }
+      await cible.locator(req.selector).fill(req.text);
+      const apres = cible.url();
+      if (!aLOrigine(apres, req.origin)) {
+        return { ok: false, error: `remplir : la cible a change d'origine pendant la saisie (${safeOrigin(apres)})` };
+      }
+      return { ok: true };
+    }
+
     case 'press': {
       const entry = requireTab(req.label);
       if (req.selector) {
@@ -489,7 +524,9 @@ async function handle(req: BrokerRequest): Promise<BrokerResponse> {
     }
 
     default:
-      return { ok: false, error: `commande inconnue: ${JSON.stringify(req)}` };
+      // Jamais la requete entiere : elle porte le jeton, et peut porter une
+      // valeur (un client qui envoie `remplir` a un broker qui ne le connait pas).
+      return { ok: false, error: `commande inconnue: ${JSON.stringify(String((req as { cmd?: unknown }).cmd).slice(0, 40))}` };
   }
 }
 
