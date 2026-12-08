@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aLOrigine, origineAttendueValide } from '../dist/shared/validate.js';
+import { aLOrigine, erreurSansTexte, origineAttendueValide } from '../dist/shared/validate.js';
 
 // `fill` saisit un secret : la page doit etre EXACTEMENT a l'origine attendue.
 
@@ -38,4 +38,23 @@ test("une page n'est a l'origine que si hote, schema et port sont les memes", ()
   ]) {
     assert.equal(aLOrigine(url, o), false, url);
   }
+});
+
+test("une erreur de fill ne renvoie jamais le texte saisi", () => {
+  // Forme reelle du message de Playwright (2026-12-08), journal d'appel compris.
+  const vrai = [
+    'locator.fill: Timeout 30000ms exceeded.',
+    'Call log:',
+    "  - waiting for locator('#email')",
+    '    - fill("mdp-secret")',
+    '',
+  ].join('\n');
+  assert.equal(erreurSansTexte(vrai, 'mdp-secret'), 'locator.fill: Timeout 30000ms exceeded.');
+  assert.ok(!erreurSansTexte('Erreur mdp-secret ici', 'mdp-secret').includes('mdp-secret'));
+  // Un texte qui demande un echappement JSON est masque sous les deux formes.
+  const t = 'a"b\\c';
+  const m = erreurSansTexte(`brut ${t} json ${JSON.stringify(t).slice(1, -1)}`, t);
+  assert.ok(!m.includes(t) && !m.includes(JSON.stringify(t).slice(1, -1)), m);
+  // Texte court : masque aussi (aucun seuil de longueur ici).
+  assert.ok(!erreurSansTexte('code 42 refuse', '42').includes('42'));
 });

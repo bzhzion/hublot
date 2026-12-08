@@ -12,6 +12,11 @@ L'historique git reste la source de vérité pour ce qui précède.
 
 ## [Unreleased]
 
+## [0.1.15] - 2026-12-08
+
+### Sécurité
+- **`fill` ne renvoie plus le texte saisi quand la saisie échoue** : l'erreur de Playwright recopie l'appel (`fill("...")` dans son journal d'appel), et le broker la rendait telle quelle au client. Seule la première ligne est gardée (« locator.fill: Timeout 30000ms exceeded. »), et toute occurrence du texte, brute ou échappée en JSON, est remplacée. Trouvé en vrai le 2026-12-08 sur un champ caché de Vaultwarden (Clavaire masquait la valeur de son côté, mais pas une valeur de moins de 6 caractères).
+
 ### Documentation
 - Skill : un identifiant, un mot de passe ou un code TOTP passe par `clavaire remplir` (commande de protocole `fill`), jamais par `hublot type`, qui mettrait la valeur en argument de commande.
 

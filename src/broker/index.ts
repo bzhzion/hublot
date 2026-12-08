@@ -12,7 +12,7 @@ import { chromium, BrowserContext, Page, Frame, ConsoleMessage, Dialog, Request 
 import { BROKER_HOST, BROKER_PORT, PROFILE_DIR, TABS_FILE, TOKEN_FILE, REMOTE_CONFIG_FILE, screenshotsDir, HUBLOT_HOME } from '../shared/paths.js';
 import { BrokerRequest, BrokerResponse, ConsoleLogEntry, FindMatch, NetworkLogEntry, TabInfo } from '../shared/types.js';
 import { ensureAuthToken, isAuthorized } from './auth.js';
-import { aLOrigine, isValidLabel, origineAttendueValide } from '../shared/validate.js';
+import { aLOrigine, erreurSansTexte, isValidLabel, origineAttendueValide } from '../shared/validate.js';
 import { TITLE_PREFIX_SCRIPT } from './branding.js';
 import { STEALTH_SCRIPT } from './stealth.js';
 import { generateToken, readRemoteConfig, startRemoteWeb, stopRemoteWeb, writeRemoteConfig, RemoteConfig } from './remoteWeb.js';
@@ -339,7 +339,11 @@ async function handle(req: BrokerRequest): Promise<BrokerResponse> {
       if (!aLOrigine(avant, req.origin)) {
         return { ok: false, error: `fill : la cible est sur ${safeOrigin(avant)}, pas sur ${req.origin} ; rien n'a ete saisi` };
       }
-      await cible.locator(req.selector).fill(req.text);
+      try {
+        await cible.locator(req.selector).fill(req.text);
+      } catch (e) {
+        return { ok: false, error: `fill : ${erreurSansTexte((e as Error).message ?? String(e), req.text)}` };
+      }
       const apres = cible.url();
       if (!aLOrigine(apres, req.origin)) {
         return { ok: false, error: `fill : la cible a change d'origine pendant la saisie (${safeOrigin(apres)})` };

@@ -30,3 +30,17 @@ export function aLOrigine(url: string, origine: string): boolean {
     return false;
   }
 }
+
+// L'erreur de Playwright recopie l'appel, texte saisi compris (`fill("...")`,
+// dans le journal d'appel). `fill` ne la renvoie jamais telle quelle : seule la
+// premiere ligne (« locator.fill: Timeout 30000ms exceeded. ») est gardee, et
+// toute occurrence du texte, brute ou echappee en JSON, est remplacee.
+export function erreurSansTexte(message: string, texte: string): string {
+  let m = message.split(/\r?\n/)[0] ?? '';
+  if (texte.length > 0) {
+    for (const forme of new Set([texte, JSON.stringify(texte).slice(1, -1)])) {
+      if (forme.length > 0) m = m.split(forme).join('[texte masque]');
+    }
+  }
+  return m.slice(0, 300);
+}
